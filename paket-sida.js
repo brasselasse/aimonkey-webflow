@@ -253,7 +253,7 @@
       termText: 'I ChatGPT heter det Projekt. Det finns även i gratisversionen.',
       steg: ['Klicka på Nytt projekt i sidomenyn och ge projektet ett namn, t.ex. ”' + NAMN + '”.', 'Öppna projektets meny (•••) och välj Projektinställningar.', 'Klistra in instruktionerna i rutan för instruktioner och spara.', 'Starta nya chattar inifrån projektet. Då gäller instruktionerna automatiskt.'],
       tips: 'Vanliga chattar utanför projektet påverkas inte. Det är bara i projektet AI:n följer instruktionerna.',
-      filnot: 'I gratisversionen av ChatGPT kan du ladda upp upp till fem filer per projekt.'
+      filnot: 'I gratisversionen av ChatGPT kan du ladda upp högst fem filer per projekt.'
     },
     claude: {
       namn: 'Claude', term: 'projekt', ditt: 'ditt projekt', var: 'Claude-projekt', url: 'https://claude.ai/projects',
@@ -264,7 +264,7 @@
     },
     gemini: {
       namn: 'Gemini', term: 'skill', ditt: 'din skill', var: 'Gemini-skill', url: 'https://gemini.google.com/',
-      termText: 'I Gemini heter det skill. Gems blir skills i november 2026. Det kräver ett personligt Google-konto och att du är över 18.',
+      termText: 'I Gemini heter det skill. Sedan 17 november 2026 går Gems inte att använda med ett personligt konto, och 17 december görs de om till skills. Skills är gratis med ett personligt Google-konto om du är över 18.',
       steg: ['Öppna gemini.google.com och gå till Inställningar och Skills.', 'Klicka på Skapa manuellt och ge skillen ett namn med små bokstäver och bindestreck, t.ex. ”' + (P.slug || 'mitt-projekt') + '”.', 'Skriv en kort beskrivning av när den ska användas, t.ex. ”' + NAMN + '”, och klistra in instruktionerna.', 'Klicka på Skapa. Sedan startar du den genom att skriva / i chatten och välja skillen.'],
       tips: 'Filerna lägger du till så här: ladda ner skillen som zip under Skill-åtgärder, lägg filerna i mappen och välj Ersätt skill. Det funkar på webben och i Mac-appen.',
       filnot: ''

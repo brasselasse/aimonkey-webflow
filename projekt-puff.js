@@ -24,7 +24,9 @@
     { slug: 'kundtjanst-for-webbshopen', namn: 'Kundtjänst för webbshopen', kort: 'för dig som svarar kunder' },
     { slug: 'klientassistenten', namn: 'Klientassistenten', kort: 'för coacher och konsulter' },
     { slug: 'jobbsokarprojektet', namn: 'Jobbsökarprojektet', kort: 'för dig som söker jobb' },
-    { slug: 'pluggkompisen', namn: 'Pluggkompisen', kort: 'för dig som pluggar' }
+    { slug: 'pluggkompisen', namn: 'Pluggkompisen', kort: 'för dig som pluggar' },
+    { slug: 'adminassistenten', namn: 'Adminassistenten', kort: 'för admin och ekonomi' },
+    { slug: 'personalassistenten', namn: 'Personalassistenten', kort: 'för dig som anställer och leder' }
   ];
 
   var ARTIKLAR = {

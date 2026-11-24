@@ -290,7 +290,7 @@
     },
     gemini: {
       namn: 'Gemini', url: 'https://gemini.google.com/',
-      termText: 'I Gemini heter det skill, och skills ersätter Gems under november 2026. Det kräver ett personligt Google-konto och att du är över 18.',
+      termText: 'I Gemini heter det skill. Sedan 17 november 2026 går Gems inte att använda med ett personligt konto, och 17 december görs de om till skills. Skills är gratis med ett personligt Google-konto om du är över 18.',
       hamta: 'zip',
       steg: ['Öppna gemini.google.com och gå till Inställningar och Skills.', 'Ladda upp skillen. Det funkar på webben och i Mac-appen.', 'I mobilen: välj Skapa manuellt, skriv namnet ”' + K.skillnamn + '”, klistra in beskrivningen och resten av SKILL.md.', 'Klart. Skriv / i chatten för att se dina skills.'],
       tips: 'Enklast i mobilen är knappen Kopiera och låt AI:n bygga den. Klistra in i en chatt, så skapar Gemini skillen åt dig.'
