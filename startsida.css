@@ -23,7 +23,7 @@
 .st-lar-flik{font:inherit;font-size:15px;font-weight:600;min-height:40px;padding:0 16px;border-radius:9px;border:0;cursor:pointer;background:transparent;color:#0b1f3b}
 .st-lar-flik[aria-selected="true"]{background:#fff;box-shadow:0 1px 3px rgba(11,31,59,.12)}
 .st-lar-flik:focus-visible,.st-art:focus-visible{outline:3px solid #4cd9c1;outline-offset:2px}
-.st-grid-art{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.st-grid-art{grid-template-columns:repeat(3,minmax(0,1fr))}
 .st-art{display:flex;flex-direction:column;overflow:hidden;border-radius:20px;border:1px solid #e3e7ee;background:#fff;color:#0b1f3b;text-decoration:none;transition:border-color .15s,transform .15s}
 .st-art:hover{border-color:#00c9a7;transform:translateY(-2px)}
 .st-art-bild{aspect-ratio:16/9;background:#dfe9f2;overflow:hidden}
