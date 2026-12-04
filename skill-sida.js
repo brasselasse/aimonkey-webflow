@@ -286,7 +286,7 @@
       termText: 'I ChatGPT finns skills under Plugins. Enligt OpenAI gäller det just nu Business, Enterprise, Healthcare och Edu.',
       hamta: 'zip',
       steg: ['Öppna ChatGPT och välj Plugins i sidomenyn.', 'Gå till fliken Skills och klicka på Skapa.', 'Välj Ladda upp från datorn och välj zip-filen du laddade ner.', 'Klart. ChatGPT använder skillen själv när uppgiften passar.'],
-      tips: 'Har du Plus eller gratisversionen? Då finns inte skills än. Kopiera SKILL.md och klistra in texten som instruktioner i ett projekt eller en Custom GPT. Det blir nästan samma sak.'
+      tips: 'Har du Plus eller gratisversionen? Då finns inte skills än. Kopiera SKILL.md och klistra in texten som instruktioner i ett projekt. Det blir nästan samma sak.'
     },
     gemini: {
       namn: 'Gemini', url: 'https://gemini.google.com/',
@@ -531,7 +531,7 @@
           '<div class="sk-hamtakort is-forst"><strong>Ladda ner</strong><span>En zip-fil med mappen ' + esc(K.skillnamn) + ' och filen SKILL.md. Den laddar du upp i steg 4.</span><button type="button" class="sk-kopiera" data-sk="ladda">Ladda ner skill (.zip)</button></div>' +
           '<div class="sk-hamtakort"><strong>Låt AI:n bygga den</strong><span>Kopiera en färdig prompt och klistra in den i en chatt. Funkar i alla fyra, även i mobilen.</span><button type="button" class="sk-liten" data-sk="bygg">Kopiera prompten</button></div>' +
         '</div>' +
-        '<p class="sk-mdrad"><button type="button" class="sk-textknapp" data-sk="kopieramd">Kopiera bara SKILL.md</button> för att klistra in den som instruktioner i ett projekt, en Custom GPT eller en agent.</p>' +
+        '<p class="sk-mdrad"><button type="button" class="sk-textknapp" data-sk="kopieramd">Kopiera bara SKILL.md</button> för att klistra in den som instruktioner i ett projekt eller en agent.</p>' +
       '</div>' +
     '</section>' +
 
