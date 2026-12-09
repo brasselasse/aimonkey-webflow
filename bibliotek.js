@@ -11,6 +11,8 @@
    kategorier, filter, sortering och kort med etiketter, utdrag,
    Fyll i och kopiera, Kopiera (med hakparenteser), ★ och Kopiera länk.
 
+   1.4.6: ritar ingen egen H1 längre, utan flyttar Webflow-rubriken (H1) in i hero-delen.
+
    Körs bara på sidorna i SIDOR (live på /promptbiblioteket sedan 2026-10-15). Filter och sök sparas i adressen
    (?q=&kat=&flode=&flik=&bara=&sort=) så att en vy går att länka till.
    ============================================================ */
@@ -482,7 +484,7 @@
       '<div class="pb-wrap">' +
         '<div class="pb-hero">' +
           '<p class="pb-etikett"><span data-pb-antal>400+</span> prompter på svenska · gratis</p>' +
-          '<h1 class="pb-h1">Promptbiblioteket</h1>' +
+          '<div data-el="h1Plats"></div>' +
           '<p class="pb-ingress">Hitta en prompt, fyll i luckorna och kopiera. Funkar i ChatGPT, Claude, Gemini och Copilot.</p>' +
         '</div>' +
         '<div class="pb-sok"><label for="pb-sok" style="position:absolute;left:-9999px">Sök bland prompterna</label>' +
@@ -516,6 +518,13 @@
     el.sok = root.querySelector('#pb-sok');
     var host = document.querySelector('.section_blog');
     host.parentNode.insertBefore(root, host);
+    /* H1: sidans enda H1 är Webflow-rubriken (den som finns i HTML:en och syns i Designern).
+       Den flyttas hit i stället för att skriptet ritar en egen, så att sidan inte får två H1:or.
+       Bara om Webflow-rubriken saknas skapas en H1 här. */
+    var h1 = host.querySelector('h1') || document.querySelector('main h1:not(.pb-h1)');
+    if (!h1) { h1 = document.createElement('h1'); h1.textContent = 'Promptbiblioteket'; }
+    h1.className = 'pb-h1';
+    el.h1Plats.parentNode.replaceChild(h1, el.h1Plats);
     /* Apan tycker: komponenten ligger som Webflow-element på sidan ([data-pb="apan"]) och flyttas hit. */
     var apan = document.querySelector('[data-pb="apan"]');
     if (apan && el.apanPlats) el.apanPlats.parentNode.replaceChild(apan, el.apanPlats);
