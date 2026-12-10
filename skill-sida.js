@@ -27,6 +27,9 @@
      om      en per rad: Etikett | [PLATSHÅLLARE] | exempel
              (samma platshållare som promptgeneratorn fyller i, t.ex.
              [DITT FÖRETAG], delas via pg_kedja.fyll)
+   Under "Mer att lära skillen" kan besökaren skriva fritt (mer om sig,
+   egna Alltid/Aldrig-regler, ett textexempel för tonen). Sparas per
+   skill i aim_skill_extra_<slug> och skrivs in i SKILL.md.
 ============================================================ */
 (function () {
   'use strict';
@@ -89,8 +92,12 @@
     '.sk-term{margin:14px 0 0;font-size:15px;line-height:1.5;color:#24433d;background:#e5f9f6;border-radius:12px;padding:10px 14px}',
     '.sk-falt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 18px}',
     '.sk-falt label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:#3d4a5c}',
-    '.sk-falt input{font:inherit;font-size:16px;font-weight:400;min-height:48px;padding:10px 14px;border:2px solid #d3dbe4;border-radius:12px;background:#fff;color:#0b1f3b;width:100%;box-sizing:border-box}',
-    '.sk-falt input:focus,.sk-reglerlista input:focus-visible{outline:none;border-color:#00c9a7;box-shadow:0 0 0 4px rgba(0,201,167,.2)}',
+    '.sk-falt input,.sk-falt textarea,.sk-extra textarea{font:inherit;font-size:16px;font-weight:400;line-height:1.45;min-height:48px;padding:11px 14px;border:2px solid #d3dbe4;border-radius:12px;background:#fff;color:#0b1f3b;width:100%;box-sizing:border-box;resize:none;overflow:hidden;display:block}',
+    '.sk-extra textarea{min-height:96px;resize:vertical;overflow:auto}',
+    '.sk-extra{display:flex;flex-direction:column;gap:14px}',
+    '.sk-extra label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;color:#3d4a5c}',
+    '.sk-extra small{font-size:13px;font-weight:400;line-height:1.45;color:#4a5668}',
+    '.sk-falt textarea:focus,.sk-extra textarea:focus,.sk-falt input:focus,.sk-reglerlista input:focus-visible{outline:none;border-color:#00c9a7;box-shadow:0 0 0 4px rgba(0,201,167,.2)}',
     '.sk-delrubrik{margin:0 0 6px;font-size:16px;font-weight:700;color:#0b1f3b}',
     '.sk-delingress{margin:0 0 14px;font-size:15px;line-height:1.5;color:#4a5668}',
     '.sk-regler{background:#e5f9f6;border:1.5px solid #bfeee5;border-radius:16px;padding:16px 18px;margin:0 0 18px}',
@@ -310,10 +317,12 @@
   var S = {
     tjanst: las('aim_paket_tjanst', 'claude'),
     av: las('aim_skill_av_' + K.slug, []),
+    extra: las('aim_skill_extra_' + K.slug, {}),
     steg: las(STEG_KEY, {})
   };
   if (!TJANSTER[S.tjanst]) S.tjanst = 'claude';
   if (!S.steg || typeof S.steg !== 'object') S.steg = {};
+  if (!S.extra || typeof S.extra !== 'object') S.extra = {};
 
   function track(event, extra) {
     window.dataLayer = window.dataLayer || [];
@@ -333,6 +342,16 @@
   function punkt(t) { return '- ' + t.replace(/[.\s]+$/, '') + '.'; }
   function varde(o) { return (kedja.fyll[o.ph] || '').trim(); }
   function saknas() { return K.om.filter(function (o) { return !varde(o); }); }
+  function ex(k) { return (S.extra[k] || '').replace(/\r/g, '').trim(); }
+  function egnaRegler() {
+    return rader(ex('regler')).map(function (x) {
+      x = x.replace(/^[-*•]\s*/, '');
+      var m = /^(alltid|aldrig)\b[:\s]*/i.exec(x);
+      var t = m ? x.slice(m[0].length) : x;
+      t = t.charAt(0).toUpperCase() + t.slice(1);
+      return (m ? m[1].charAt(0).toUpperCase() + m[1].slice(1).toLowerCase() : 'Alltid') + ': ' + t;
+    }).filter(function (x) { return !/^(Alltid|Aldrig): $/.test(x); });
+  }
   function yaml(s) { return '"' + s.replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"'; }
   function kort(n) { return (n || '').split(/\s[—–:-]\s/)[0].trim(); }
 
@@ -341,13 +360,20 @@
     r.push('# ' + (kort(K.namn) || K.skillnamn));
     if (K.om.length) {
       r.push('', '## Om mig');
-      K.om.forEach(function (o) { r.push('- ' + o.etikett + ': ' + (varde(o) || '[FYLL I: ' + o.etikett.toLowerCase() + ']')); });
+      K.om.forEach(function (o) { r.push('- ' + o.etikett + ': ' + (varde(o).replace(/\s*\n\s*/g, '\n  ') || '[FYLL I: ' + o.etikett.toLowerCase() + ']')); });
+    }
+    var mer = ex('mer');
+    if (mer) r.push('', K.om.length ? '### Mer om mig och hur jag jobbar' : '## Om mig', mer);
+    var stil = ex('stil');
+    if (stil) {
+      r.push('', '## Min stil', 'När du skriver text åt mig: härma tonen, ordvalen och meningslängden i exemplet nedan. Ta inte med innehållet.', '');
+      stil.split('\n').forEach(function (x) { r.push('> ' + x); });
     }
     if (K.metod.length) {
       r.push('', '## Så gör du');
       K.metod.forEach(function (m, i) { r.push((i + 1) + '. ' + m); });
     }
-    var regler = K.regler.filter(aktiv);
+    var regler = K.regler.filter(aktiv).concat(egnaRegler());
     var alltid = regler.filter(function (x) { return /^alltid:/i.test(x); }).map(function (x) { return x.replace(/^alltid:\s*/i, ''); }).concat(['Fråga mig om något viktigt saknas i stället för att gissa']);
     var aldrig = ['Hitta på fakta, siffror eller citat'].concat(regler.filter(function (x) { return /^aldrig:/i.test(x); }).map(function (x) { return x.replace(/^aldrig:\s*/i, ''); }));
     var ovriga = regler.filter(function (x) { return !/^(alltid|aldrig):/i.test(x); });
@@ -513,7 +539,7 @@
         (K.om.length ?
         '<div class="sk-val"><p class="sk-valrubrik">Om dig</p><p class="sk-valingress">Fylls i automatiskt i promptgeneratorn, mallarna och projektmallarna också.</p>' +
           '<div class="sk-falt">' + K.om.map(function (o, i) {
-            return '<label>' + esc(o.etikett) + '<input data-om="' + i + '" placeholder="' + esc(o.ex ? 'T.ex. ' + o.ex : '') + '"></label>';
+            return '<label>' + esc(o.etikett) + '<textarea rows="1" data-om="' + i + '" placeholder="' + esc(o.ex ? 'T.ex. ' + o.ex : '') + '"></textarea></label>';
           }).join('') + '</div></div>' : '') +
         (K.regler.length ?
         '<div class="sk-val is-mint"><p class="sk-valrubrik">Regler</p><p class="sk-valingress">Ingår i skillen. Klicka ur det som inte passar dig.</p><ul class="sk-reglerlista">' +
@@ -523,6 +549,11 @@
             return '<li><label><input type="checkbox" data-regel="' + i + '"> <span>' + visa + '</span></label></li>';
           }).join('') +
         '</ul></div>' : '') +
+        '<div class="sk-val"><p class="sk-valrubrik">Mer att lära skillen</p><p class="sk-valingress">Valfritt. Ju mer AI:n vet om hur du jobbar, desto mindre behöver du rätta. Allt hamnar i SKILL.md.</p><div class="sk-extra">' +
+          '<label>Mer om dig och hur du jobbar<small>Det som inte får plats ovan. T.ex. priser, vanliga frågor, vad som skiljer er från andra, ord ni aldrig använder eller hur ett bra resultat ser ut för dig.</small><textarea data-extra="mer" rows="4"></textarea></label>' +
+          '<label>Egna regler<small>En regel per rad. Börja med Alltid eller Aldrig, t.ex. ”Aldrig: nämna konkurrenter vid namn”.</small><textarea data-extra="regler" rows="3"></textarea></label>' +
+          '<label>Exempel på hur du skriver<small>Klistra in en text du har skrivit och är nöjd med, till exempel ett mejl eller ett inlägg. Skillen härmar tonen, inte innehållet. Ta bort namn och annat känsligt först.</small><textarea data-extra="stil" rows="4"></textarea></label>' +
+        '</div></div>' +
         '<details class="sk-forhand"><summary>Visa hela SKILL.md</summary><div class="sk-instr"><div class="sk-instr-topp"><strong>' + esc(K.skillnamn) + '/SKILL.md</strong><span data-sk="tecken"></span></div><pre data-sk="md"></pre></div></details>' +
       '</div>' +
     '</section>' +
@@ -605,10 +636,13 @@
   }
 
   /* ── Fälten och reglerna ── */
+  function vax(t) { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 4) + 'px'; }
   [].forEach.call(root.querySelectorAll('[data-om]'), function (inp) {
     var o = K.om[+inp.getAttribute('data-om')];
     inp.value = varde(o);
+    requestAnimationFrame(function () { vax(inp); });
     inp.addEventListener('input', function () {
+      vax(inp);
       kedja = las(KEDJA, kedja) || kedja;
       kedja.fyll = kedja.fyll || {};
       kedja.mallar = kedja.mallar || {};
@@ -619,6 +653,17 @@
       ritaMd();
     });
     inp.addEventListener('change', function () { if (inp.value.trim()) track('skill_fyll', { falt: o.etikett.slice(0, 40) }); });
+  });
+  [].forEach.call(root.querySelectorAll('[data-extra]'), function (t) {
+    var k = t.getAttribute('data-extra');
+    t.value = S.extra[k] || '';
+    t.addEventListener('input', function () {
+      if (t.value.trim()) S.extra[k] = t.value; else delete S.extra[k];
+      spara('aim_skill_extra_' + K.slug, S.extra);
+      markera('anpassat');
+      ritaMd();
+    });
+    t.addEventListener('change', function () { if (t.value.trim()) track('skill_extra', { falt: k }); });
   });
   [].forEach.call(root.querySelectorAll('[data-regel]'), function (cb) {
     var t = K.regler[+cb.getAttribute('data-regel')];
@@ -689,7 +734,7 @@
       markera('valt'); markera('hamtat');
       b.classList.add('is-kopierad'); b.textContent = 'Nedladdad ✓';
       setTimeout(function () { b.classList.remove('is-kopierad'); b.textContent = 'Ladda ner skill (.zip)'; }, 2200);
-      track('skill_ladda_ner', { tomma_falt: saknas().length, regler_av: S.av.length });
+      track('skill_ladda_ner', { tomma_falt: saknas().length, regler_av: S.av.length, extra: Object.keys(S.extra).length });
     } else if (sk === 'bygg') {
       kopiera(byggPrompt(), b, 'Kopierad ✓', 'Kopiera prompten');
       markera('valt'); markera('hamtat');
