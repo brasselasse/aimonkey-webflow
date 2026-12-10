@@ -90,7 +90,7 @@
     '.sk-tab[aria-pressed="true"]{background:#0b1f3b;color:#fff;border-color:#0b1f3b}',
     '.sk-ingen{font-size:15px;color:#007863;font-weight:600;margin-left:6px}',
     '.sk-term{margin:14px 0 0;font-size:15px;line-height:1.5;color:#24433d;background:#e5f9f6;border-radius:12px;padding:10px 14px}',
-    '.sk-falt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 18px}',
+    '.sk-falt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;margin:0 0 18px}',
     '.sk-falt label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:#3d4a5c}',
     '.sk-falt input,.sk-falt textarea,.sk-extra textarea{font:inherit;font-size:16px;font-weight:400;line-height:1.45;min-height:48px;padding:11px 14px;border:2px solid #d3dbe4;border-radius:12px;background:#fff;color:#0b1f3b;width:100%;box-sizing:border-box;resize:none;overflow:hidden;display:block}',
     '.sk-extra textarea{min-height:96px;resize:vertical;overflow:auto}',
