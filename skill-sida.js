@@ -276,10 +276,10 @@
   var TJANSTER = {
     claude: {
       namn: 'Claude', url: 'https://claude.ai/',
-      termText: 'Claude har skills i alla chattar och projekt. Du laddar upp zip-filen under Inställningar.',
+      termText: 'Claude har skills i alla chattar och projekt. Du laddar upp zip-filen på sidan Plugins.',
       hamta: 'zip',
-      steg: ['Öppna Claude och gå till Inställningar.', 'Leta upp Skills (under Funktioner eller Anpassa, beroende på version) och välj Ladda upp skill.', 'Välj zip-filen du laddade ner och kolla att skillen är påslagen.', 'Klart. Claude använder skillen själv när uppgiften passar.'],
-      tips: 'Hittar du inte Skills i inställningarna? Använd knappen Kopiera och låt AI:n bygga den i stället, så skapar Claude skillen åt dig i chatten.'
+      steg: ['Öppna Claude och välj Plugins i sidomenyn.', 'Klicka på Add uppe till höger och välj Upload plugin.', 'Välj zip-filen du laddade ner.', 'Klart. Claude använder skillen själv när uppgiften passar, och du kan starta den med / och namnet.'],
+      tips: 'Hittar du inte Plugins? I äldre versioner heter sidan Customize. Du kan också använda knappen Kopiera och låta AI:n bygga skillen åt dig i chatten.'
     },
     chatgpt: {
       namn: 'ChatGPT', url: 'https://chatgpt.com/',
