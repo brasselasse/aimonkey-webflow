@@ -285,7 +285,7 @@
       namn: 'ChatGPT', url: 'https://chatgpt.com/',
       termText: 'I ChatGPT finns skills under Plugins. Enligt OpenAI gäller det just nu Business, Enterprise, Healthcare och Edu.',
       hamta: 'zip',
-      steg: ['Öppna ChatGPT och välj Plugins i sidomenyn.', 'Gå till fliken Skills och klicka på Skapa.', 'Välj Ladda upp från datorn och välj zip-filen du laddade ner.', 'Klart. ChatGPT använder skillen själv när uppgiften passar.'],
+      steg: ['Öppna ChatGPT, gå till Customize och välj Plugins.', 'Klicka på Add uppe till höger och välj Upload plugin archive.', 'Välj zip-filen du laddade ner.', 'Klart. ChatGPT använder skillen själv när uppgiften passar.'],
       tips: 'Har du Plus eller gratisversionen? Då finns inte skills än. Kopiera SKILL.md och klistra in texten som instruktioner i ett projekt. Det blir nästan samma sak.'
     },
     gemini: {
