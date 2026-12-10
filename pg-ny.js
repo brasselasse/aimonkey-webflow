@@ -959,8 +959,8 @@
 
   function vyStart() {
     return '<section class="pgn-sek">' +
-      '<div class="pgn-rubrik"><h1 tabindex="-1" data-fokus>Vad vill du ha hjälp med?</h1>' +
-      '<p class="pgn-ingress">Skriv som du skulle förklara för en kollega. Apan bygger resten.</p></div>' +
+      '<div class="pgn-rubrik"><h1 tabindex="-1" data-fokus>Promptgeneratorn: vad vill du ha hjälp med?</h1>' +
+      '<p class="pgn-ingress">Skriv fritt, som till en kollega. Apan gör om det till en färdig prompt för ChatGPT, Claude eller Gemini.</p></div>' +
       (S.mallNamn && S.text ? '<div class="pgn-franmall"><span>Du utgår från mallen <b>' + esc(S.mallNamn) + '</b>. Ändra i texten, eller börja från en tom ruta.</span>' +
         '<button type="button" class="pgn-borjaom" data-borjaom>↺ Börja om med tom ruta</button></div>' : '') +
       '<label for="pgn-uppgift" class="pgn-sr">Din uppgift</label>' +
