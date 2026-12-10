@@ -399,7 +399,11 @@
     return new Blob(delar.concat(central, [slut]), { type: 'application/zip' });
   }
   function laddaNer() {
-    var blob = zip([{ namn: K.skillnamn + '/' }, { namn: K.skillnamn + '/SKILL.md', data: utf8(skillMd()) }]);
+    // ChatGPT:s plugin-uppladdning kräver skills/<namn>/SKILL.md (test 10 dec 2026)
+    var bas = S.tjanst === 'chatgpt' ? 'skills/' + K.skillnamn : K.skillnamn;
+    var filer = S.tjanst === 'chatgpt' ? [{ namn: 'skills/' }] : [];
+    filer.push({ namn: bas + '/' }, { namn: bas + '/SKILL.md', data: utf8(skillMd()) });
+    var blob = zip(filer);
     var url = URL.createObjectURL(blob);
     var a = document.createElement('a');
     a.href = url; a.download = K.skillnamn + '.zip';
