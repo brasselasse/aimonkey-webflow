@@ -14,6 +14,8 @@
    promptens text jämförs (utan blanksteg, utan skiftläge). En prompt som
    får en egen post i Prompters kopplas alltså automatiskt.
 
+   I mobilen ligger Kopiera under texten i citatraden (2026-12-24).
+
    Stegkort (mall-steg.js) och dolda prompter rörs inte.
    Live sedan 2026-11-09. Stäng av för felsökning med ?promptkort=0.
    dataLayer: pin_kopiera { prompt, typ, luckor, ifyllda }, pin_fyll_oppna { prompt },
@@ -130,7 +132,8 @@
     '.pin-kop.pin-kop-liten.is-kopierad{background:#e5f9f6;color:#005042;border-color:#00c9a7}',
     'li:has(> .pin-klar){background-image:none!important;padding-left:0!important}li:has(> .pin-klar) .pin-ex{margin:10px 0}',
     '@media (max-width:600px){.pin-kort{padding:16px;border-radius:18px}.pin-topp{flex-direction:column;gap:8px}.pin-titel{font-size:18px}.pin-text{font-size:15px;padding:14px}',
-    '.pin-knappar{flex-direction:column;align-items:stretch}.pin-kop,.pin-kort a.pin-gen{width:100%;text-align:center;box-sizing:border-box}.pin-kort a.pin-mer{margin:2px auto 0}',
+    '.pin-knappar{flex-direction:column;align-items:stretch}.pin-knappar .pin-kop,.pin-kort a.pin-gen{width:100%;text-align:center;box-sizing:border-box}.pin-kort a.pin-mer{margin:2px auto 0}',
+    '.pin-ex{flex-direction:column;align-items:flex-start;padding:14px 16px}.pin-ex-text{flex:0 1 auto;max-width:100%}',
     '.pin-lankar{margin:4px 0 0;flex-direction:row;justify-content:space-between;align-items:baseline;gap:12px}.pin-lankar a.pin-mer{margin:0}}'
   ].join('\n');
 
